@@ -9,7 +9,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import ipaddress
 import re
+import socket
+import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -56,24 +59,63 @@ class IngestionManifest:
 
 def validate_https_url(url: str) -> str:
     stripped = url.strip()
-    if not stripped.startswith("https://"):
+    parsed = urllib.parse.urlsplit(stripped)
+    if parsed.scheme != "https" or not parsed.hostname:
         raise ValueError("Source URL must use https://")
+    if parsed.username or parsed.password:
+        raise ValueError("Source URL must not contain credentials")
     return stripped
+
+
+def reject_non_public_host(url: str) -> None:
+    """Refuse hosts that resolve to private, loopback, link-local or otherwise non-public addresses.
+
+    Guards against server-side request forgery (e.g. cloud metadata at 169.254.169.254). Resolution
+    happens again at connect time, so this is a best-effort check, not a complete defence: run the
+    pipeline from a network that cannot reach internal services.
+    """
+    host = urllib.parse.urlsplit(url).hostname
+    if not host:
+        raise ValueError("Source URL has no host")
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except socket.gaierror as exc:
+        raise ValueError(f"Cannot resolve host {host!r}") from exc
+    for info in infos:
+        addr = ipaddress.ip_address(info[4][0])
+        if not addr.is_global:
+            raise ValueError(f"Host {host!r} resolves to a non-public address")
+
+
+def check_pdf_bytes(data: bytes) -> None:
+    """A PDF must start with the %PDF- magic number whatever its URL or Content-Type claims."""
+    if not data.startswith(b"%PDF-"):
+        raise ValueError("Downloaded file is not a PDF (missing %PDF- header)")
+
+
+class _HttpsOnlyRedirects(urllib.request.HTTPRedirectHandler):
+    """Follow redirects only to public https URLs (no downgrade to http, no internal targets)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
+        absolute = urllib.parse.urljoin(req.full_url, newurl)
+        validate_https_url(absolute)
+        reject_non_public_host(absolute)
+        return super().redirect_request(req, fp, code, msg, headers, absolute)
 
 
 def download_pdf(url: str, dest_path: Path) -> str:
     safe_url = validate_https_url(url)
+    reject_non_public_host(safe_url)
+    opener = urllib.request.build_opener(_HttpsOnlyRedirects)
     req = urllib.request.Request(
         safe_url,
         headers={"User-Agent": "KnowYourCity-Ingestion/0.1 (+civic-education)"},
     )
-    with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT_SECONDS) as resp:
-        ctype = (resp.headers.get("Content-Type") or "").lower()
-        if "pdf" not in ctype and not safe_url.lower().endswith(".pdf"):
-            raise ValueError(f"Unexpected Content-Type for PDF download: {ctype!r}")
+    with opener.open(req, timeout=FETCH_TIMEOUT_SECONDS) as resp:
         data = resp.read(MAX_PDF_BYTES + 1)
         if len(data) > MAX_PDF_BYTES:
             raise ValueError("Downloaded file exceeds 50 MiB limit")
+    check_pdf_bytes(data)
 
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     dest_path.write_bytes(data)

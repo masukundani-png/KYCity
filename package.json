@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Know Your City — multilingual civic education platform (Johannesburg pilot). Not an official City of Johannesburg product.",
+  "description": "Know Your City \u2014 multilingual civic education platform (Johannesburg pilot). Not an official City of Johannesburg product.",
   "engines": {
     "node": ">=22"
   },
@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:test": "bash supabase/tests/run.sh",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run ingest:test",
+    "ingest:test": "cd ingestion && python3 -I -m unittest discover -s ."
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

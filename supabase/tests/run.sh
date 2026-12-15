@@ -16,7 +16,7 @@ for f in supabase/migrations/*.sql; do
 done
 if [ -f supabase/seed.sql ]; then $PSQL -f supabase/seed.sql; fi
 PASS=0
-for f in supabase/tests/01_rls_and_workflow.test.sql supabase/tests/02_library_search.test.sql; do
+for f in supabase/tests/01_rls_and_workflow.test.sql supabase/tests/02_library_search.test.sql supabase/tests/03_staff_and_retrieval.test.sql; do
   OUT=$($PSQL -f "$f" 2>&1) || { echo "$OUT" | grep -m2 -A4 -E "ERROR" ; echo "$OUT" | tail -5; echo "DATABASE TESTS FAILED in $f"; exit 1; }
   echo "$OUT" | grep -E "ALL .* TESTS PASSED" >/dev/null || { echo "$OUT" | grep -m2 -A4 -E "ERROR" ; echo "$OUT" | tail -5; echo "DATABASE TESTS FAILED in $f"; exit 1; }
   PASS=$((PASS + $(echo "$OUT" | grep -c "NOTICE:  ok - " || true)))

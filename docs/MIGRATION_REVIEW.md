@@ -67,3 +67,11 @@ turns each fix into an assertion.
   never presented as current.
 - Snippet markers `⟦ ⟧` are plain characters; the UI renders them as `<mark>` via React text nodes, never as HTML.
 - Search is English-only (`english` tsvector over heading/body/number of the original text). Translations are not searched.
+
+## Migrations 0006–0007 review (staff RPCs and verified retrieval)
+
+| ID | Severity | Finding | Status |
+|----|----------|---------|--------|
+| F-24 | High (feature broken) | `match_verified_chunks` (0006) was SECURITY INVOKER but API roles have no SELECT on `legal_chunks.search_vector` (F-23/B9), so retrieval failed for every public caller with "permission denied". Found by `03_staff_and_retrieval.test.sql`. | Fixed in 0007: SECURITY DEFINER with explicit published/live/current-law filters. Column grants unchanged. |
+| F-25 | High (grounding) | The same function LEFT JOINed clauses, so chunks of pending or rejected clauses could ground answers. | Fixed in 0007: a chunk tied to a clause needs `review_status = 'reviewed'`; also requires published instrument and version, English chunks only. Tested (M3). |
+| F-26 | Medium | No database tests existed for the `staff_*` RPCs. | Added S1–S14 (anon and no-role users refused, editors/reviewers/publishers allowed, audit log admin-only, limit clamp). |
