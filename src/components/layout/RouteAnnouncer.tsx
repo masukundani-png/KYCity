@@ -7,14 +7,14 @@ import { useLocation } from 'react-router';
  */
 export function RouteAnnouncer() {
   const { pathname } = useLocation();
-  const first = useRef(true);
+  // Compare with the previously seen path (not a "first render" flag, which React's development
+  // double-invoked effects would flip, stealing focus on page load).
+  const previous = useRef(pathname);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
+    if (previous.current === pathname) return;
+    previous.current = pathname;
     document.getElementById('main')?.focus({ preventScroll: false });
     const h = window.setTimeout(() => setMessage(document.title), 50);
     return () => window.clearTimeout(h);

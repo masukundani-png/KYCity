@@ -23,7 +23,7 @@ const date = (s: string | null) => (s ? s.slice(0, 10) : null);
 
 function Row({ label, value }: { label: MessageKey; value: ReactNode }) {
   return (
-    <div className="grid gap-1 sm:grid-cols-[14rem_1fr]">
+    <div className="grid gap-1 sm:grid-cols-[14rem_minmax(0,1fr)]">
       <dt className="font-medium text-slate-900">
         <T k={label} />
       </dt>
@@ -56,7 +56,7 @@ function Provenance({
           label="doc.provenance.sha"
           value={
             version.sourceFileSha256 ? (
-              <code className="text-xs">{version.sourceFileSha256}</code>
+              <code className="text-xs break-all">{version.sourceFileSha256}</code>
             ) : null
           }
         />

@@ -5,3 +5,6 @@ package-lock.json
 supabase
 docs
 *.md
+
+test-results
+playwright-report

@@ -5,7 +5,17 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'node_modules', 'supabase', 'ingestion'] },
+  {
+    ignores: [
+      'test-results',
+      'playwright-report',
+      'dist',
+      'coverage',
+      'node_modules',
+      'supabase',
+      'ingestion',
+    ],
+  },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

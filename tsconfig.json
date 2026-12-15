@@ -20,5 +20,5 @@
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "vite.config.ts", "server.ts", "server.test.ts", "playwright.config.ts", "e2e"]
 }

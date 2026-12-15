@@ -67,6 +67,12 @@ supabase/       migrations/ (0001–0005), tests/ (SQL tests + harness)
 docs/           product, architecture, schema, source register, MIGRATION_REVIEW.md, MILESTONE_AB_REPORT.md, MILESTONE_C_REPORT.md
 ```
 
+## Testing, CI and deployment
+- `npm run check` (format, lint, typecheck, unit/server tests, build, ingestion tests), `npm run db:test` (PostgreSQL + pgvector),
+  `npm run e2e` (Playwright journeys and axe accessibility checks in fixture mode; first run: `npx playwright install chromium`).
+- CI: `.github/workflows/ci.yml`. Deployment steps and the pre-launch checklist: `docs/DEPLOYMENT.md`.
+- Status of milestones D to G, with what is verified and what is not: `docs/MILESTONE_DEF_REPORT.md`.
+
 ## Library and search (Milestone C)
 
 - `/bylaws` and `/categories/:slug` search one municipality's published, reviewed text. State is in the address:
