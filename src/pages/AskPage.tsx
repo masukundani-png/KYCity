@@ -9,6 +9,7 @@ import { useRepositories } from '../data/RepositoriesProvider';
 import { MAX_QUESTION_LENGTH, type AssistantResponse } from '../features/assistant/types';
 import { shortMunicipalityName } from '../features/municipalities/types';
 import { T, useI18n } from '../i18n/I18nProvider';
+import { apiRoot, isPublicDemo } from '../lib/demo';
 import { useLoad } from '../lib/useLoad';
 import { usePageTitle } from '../lib/usePageTitle';
 import { MunicipalityGate } from './MunicipalityGate';
@@ -79,7 +80,9 @@ function GroundedAssistantPanel({
       const fixtureChunks = assistant.getVerifiedChunksForMunicipality
         ? await assistant.getVerifiedChunksForMunicipality(municipalityId)
         : undefined;
-      const res = await fetch('/api/ask', {
+      const root = apiRoot();
+      if (!root) throw new Error('The civic assistant service is not available.');
+      const res = await fetch(`${root}/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -197,9 +200,37 @@ function GroundedAssistantPanel({
   );
 }
 
+function DemoAssistantNotice() {
+  return (
+    <Card as="section" className="max-w-prose">
+      <h2 className="text-xl font-bold text-slate-900" data-testid="demo-assistant-off">
+        <T k="demo.ask.title" />
+      </h2>
+      <p className="mt-2 text-slate-800">
+        <T k="demo.ask.body" />
+      </p>
+      <p className="mt-4">
+        <AppLink to="/bylaws" className={primaryButtonClass}>
+          <T k="nav.bylaws" />
+        </AppLink>
+      </p>
+    </Card>
+  );
+}
+
 export function AskPage() {
   const { t } = useI18n();
   usePageTitle(t('ask.title'));
+  if (isPublicDemo()) {
+    return (
+      <>
+        <PageHeading>
+          <T k="ask.title" />
+        </PageHeading>
+        <DemoAssistantNotice />
+      </>
+    );
+  }
   return (
     <>
       <PageHeading>

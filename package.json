@@ -21,7 +21,9 @@
     "db:test": "bash supabase/tests/run.sh",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run ingest:test",
     "ingest:test": "cd ingestion && python3 -I -m unittest discover -s .",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "build:pages": "tsx scripts/build-pages.mjs",
+    "e2e:pages": "npm run build:pages && playwright test -c playwright.pages.config.ts --trace off"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

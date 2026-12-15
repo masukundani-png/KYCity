@@ -2,6 +2,9 @@ import { Suspense, lazy } from 'react';
 import { Route, Routes } from 'react-router';
 import { AppShell } from './components/layout/AppShell';
 import { AskPage } from './pages/AskPage';
+import { isPublicDemo } from './lib/demo';
+import { T } from './i18n/I18nProvider';
+import { PageHeading } from './components/ui/PageHeading';
 import { HomePage } from './pages/HomePage';
 import { BylawDetailPage, BylawsPage, CategoryPage } from './pages/LibraryPages';
 import { NoticesPage } from './pages/NoticesPage';
@@ -34,6 +37,20 @@ const AdminAuditPage = lazy(() =>
 );
 
 function AdminSuspense({ children }: { children: React.ReactNode }) {
+  // Public demo: no staff console and no fake sign-in. Children are never rendered, so the admin code
+  // chunk is never even downloaded.
+  if (isPublicDemo()) {
+    return (
+      <div data-testid="demo-admin-off">
+        <PageHeading>
+          <T k="demo.admin.title" />
+        </PageHeading>
+        <p className="max-w-prose text-slate-800">
+          <T k="demo.admin.body" />
+        </p>
+      </div>
+    );
+  }
   return (
     <Suspense
       fallback={

@@ -48,11 +48,13 @@ try {
 // VITE_ROUTER=memory is for sandboxed previews (e.g. a published demo) where the address bar cannot carry
 // paths. Normal builds use real URLs.
 const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter;
+// Served from a sub-path (GitHub Pages project site: /KYCity/)? Vite exposes it as BASE_URL.
+const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || undefined;
 
 createRoot(container).render(
   <StrictMode>
     {repositories ? (
-      <Router>
+      <Router {...(Router === BrowserRouter ? { basename } : {})}>
         <AppProviders repositories={repositories}>
           <AppRoutes />
         </AppProviders>

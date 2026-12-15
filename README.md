@@ -94,3 +94,7 @@ labelled sample documents and an in-memory router (for sandboxed hosts). Product
 - Entitlement/plan features (BRD) must never gate core public legal content (BRD RULE-09, BR-015).
 
 The initial release must list all eight metros, but only Johannesburg is live for legal answers. Never fall back to Johannesburg law for another metro. Do not publish AI-generated legal answers until source documents pass the verification workflow.
+
+## Public demo on GitHub Pages
+
+`https://masukundani-png.github.io/KYCity/` is a **sample-data demonstration** (fictional documents, banner on every page). It is built by `.github/workflows/pages-demo.yml` on every push to `main` (and manually) via `npm run build:pages`, which uses the development fixtures, base `/KYCity/`, no Supabase credentials, and a `404.html` SPA fallback. The assistant and admin console are disabled in the demo (they need `server.ts` and Postgres, which Pages cannot run). One-time setup: Settings > Pages > Source: "GitHub Actions". Local check: `npm run e2e:pages`.

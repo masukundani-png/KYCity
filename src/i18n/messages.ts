@@ -284,6 +284,14 @@ export const en = {
 
   'config.title': 'Application is not configured',
   'config.body': 'The application cannot start safely. Fix the following and reload:',
+  'demo.banner':
+    'PUBLIC DEMONSTRATION: every document, notice and service on this site is a fictional sample for trying the interface. None of it is real law and none of it has been verified. There is no database and no assistant behind it.',
+  'demo.ask.title': 'The civic assistant is switched off in this demonstration',
+  'demo.ask.body':
+    'The assistant needs a separately hosted, secured server and a library of verified official documents. This demonstration site is static and contains only fictional samples, so it cannot and does not answer legal questions. You can still explore the sample library.',
+  'demo.admin.title': 'Staff console not available in this demonstration',
+  'demo.admin.body':
+    'Document ingestion and review need a real database, authentication and staff accounts. None of that exists on this static demonstration site.',
   'fixtures.banner':
     'DEVELOPMENT FIXTURE DATA: directory metadata is bundled with the app and is not read from the database.',
 } as const;

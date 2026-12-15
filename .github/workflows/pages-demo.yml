@@ -1,8 +1,11 @@
-name: Deploy demo to GitHub Pages
+name: Deploy to GitHub Pages
 
-# Manual trigger only. Publishes the SAMPLE-DATA preview build (fictional documents, red banner),
-# never real content. Enable first: repo Settings > Pages > Source: "GitHub Actions".
+# Publishes the PUBLIC SAMPLE-DATA DEMO at https://masukundani-png.github.io/KYCity/
+# (fictional documents, banner on every page, no Supabase, no assistant, no admin).
+# One-time setup: repo Settings > Pages > Source: "GitHub Actions".
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,23 +18,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - name: Build sample-data preview
-        run: VITE_DATA_SOURCE=fixtures VITE_ROUTER=memory npx vite build --mode development --base ./
+      - name: Install (lockfile)
+        run: npm ci
+      - name: Build demo (development fixtures, base /KYCity/)
+        # scripts/build-pages.mjs blanks all credentials, builds, adds 404.html, and verifies the output;
+        # it prints ::error:: annotations on failure.
+        run: npm run build:pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Summary
+        run: echo "Deployed to ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
