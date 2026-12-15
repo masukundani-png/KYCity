@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+/* Design tokens: calm civic-tech. Dark navy brand foundation, white/light content surfaces, restrained
+   green accent. All text/background pairs used by components meet WCAG 2.2 AA (>= 4.5:1; large >= 3:1). */
+@theme {
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+
+  --color-navy-950: #08182a;
+  --color-navy-900: #0b1f33;
+  --color-navy-800: #12304d;
+  --color-navy-700: #1b4468;
+
+  --color-green-50: #f0f8f4;
+  --color-green-100: #dcefe5;
+  --color-green-300: #8fc7a8;
+  --color-green-700: #17724a;
+  --color-green-800: #115c3b;
+  --color-green-900: #0e4a30;
+  --color-green-950: #0a3322;
+}
+
+@layer base {
+  html {
+    background: #f5f7fa;
+    color: #14212e;
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    line-height: 1.6;
+  }
+  /* Visible two-part focus indicator that works on both dark and light surfaces (WCAG 2.4.7 / 2.4.13). */
+  :focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #0b1f33;
+  }
+  /* <main> is a programmatic focus target after route changes, not an interactive control. */
+  main:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

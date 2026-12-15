@@ -1,0 +1,6 @@
+{
+  "name": "Know Your City",
+  "description": "Multilingual civic education platform for understanding municipal bylaws, rights, responsibilities and municipal services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

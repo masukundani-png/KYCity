@@ -1,11 +1,86 @@
-<div align="center">
+# Know Your City
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A multilingual civic education platform for understanding municipal bylaws, rights, responsibilities and municipal services.
 
-  <h1>Built with AI Studio</h2>
+## Johannesburg pilot
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- National directory: all eight South African metropolitan municipalities
+- Initial operational pilot: City of Johannesburg Metropolitan Municipality
+- Initial interface languages: English, isiZulu, Sesotho, Setswana and Afrikaans
+- Product posture: public legal information and civic education, not legal representation or legal advice
+- Architecture: React + TypeScript + Vite, Supabase/PostgreSQL, pgvector, server-side AI retrieval
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Documentation
 
-</div>
+- `docs/PRODUCT_REQUIREMENTS.md` — product scope, personas, requirements and acceptance criteria
+- `docs/SYSTEM_ARCHITECTURE.md` — system boundaries, data flows, security and deployment
+- `docs/DATABASE_SCHEMA.md` — data model and relationships
+- `docs/SOURCE_REGISTER.md` — source register and ingestion rules
+- `docs/eight_metro_seed.csv` — eight-metro directory seed
+- `docs/CLAUDE_CODE_BRIEF.md` — implementation instructions for Claude Code
+- `supabase/migrations/0001_initial_schema.sql` — initial PostgreSQL schema
+
+## Local setup
+
+Requirements: Node.js 22+, npm 10+. For database tests: PostgreSQL 16 server binaries with `pgvector`
+(on Debian/Ubuntu: `apt install postgresql-16 postgresql-16-pgvector`). Supabase CLI/Docker are only needed to run the full local Supabase stack.
+
+```bash
+npm install
+cp .env.example .env.local      # then edit; never commit it
+npm run dev
+```
+
+**Run the UI with no database (development only):** set `VITE_DATA_SOURCE=fixtures` in `.env.local`. A red banner shows
+that directory metadata is bundled. This mode is rejected by production builds.
+
+**Run against Supabase:**
+
+1. Create a Supabase project (a separate one per environment). Enable nothing manually: the migration creates the `vector` extension.
+2. Put the project URL and the **anon/publishable** key in `.env.local` as `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`.
+   The app refuses to start if it sees a service-role/secret key or any secret-looking `VITE_*` variable.
+3. Apply the migrations **in order** to a *development* project: `supabase db push` (after `supabase link`), or run
+   `supabase/migrations/0001…0004` in the SQL editor. Review `docs/MIGRATION_REVIEW.md` first.
+4. Create the first admin (the service role/SQL editor only; there is deliberately no API path):
+   `insert into public.user_roles (user_id, role) values ('<auth user uuid>', 'admin');`
+5. Never use production data as a development fixture.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` / `build` / `preview` | Vite dev server / typecheck + production build / preview |
+| `npm run lint` | ESLint (typescript-eslint, react-hooks, jsx-a11y) |
+| `npm run typecheck` | `tsc --noEmit` (strict) |
+| `npm test` | Vitest + React Testing Library + axe accessibility checks |
+| `npm run db:test` | Builds a throwaway PostgreSQL DB, applies all migrations, runs the SQL test suite (RLS, workflow, immutability, audit, seed) |
+| `npm run check` | format check + lint + typecheck + tests + build |
+
+`db:test` uses `supabase/tests/00_supabase_shim.sql`, which emulates Supabase roles/`auth`/`storage` on plain PostgreSQL. It is a
+test harness only (never apply it to Supabase). It does **not** replace testing against a disposable real Supabase project before production.
+
+## Project layout
+
+```
+src/            React app (components/, pages/, features/, data/ repositories, i18n/, lib/supabase)
+supabase/       migrations/ (0001–0005), tests/ (SQL tests + harness)
+docs/           product, architecture, schema, source register, MIGRATION_REVIEW.md, MILESTONE_AB_REPORT.md, MILESTONE_C_REPORT.md
+```
+
+## Library and search (Milestone C)
+
+- `/bylaws` and `/categories/:slug` search one municipality's published, reviewed text. State is in the address:
+  `q`, `status` (`current` default, `draft`, `historical`, `unverified`, `all`), `category`, `page`.
+- `/bylaws/:slug?v=<versionId>#clause-<id>` shows a document with status, provenance, version history and clauses.
+- With `VITE_DATA_SOURCE=fixtures` (dev/test only) the library contains clearly labelled **SAMPLE FIXTURE — not real law**
+  documents so the interface can be exercised. They are not legal content and never appear with a real database.
+- Apply `0005_library_search.sql` after 0004. API roles can no longer `SELECT *` from the document tables (internal columns are hidden).
+
+## Security notes
+
+- Browser code holds only the public anon key; all protection is Row Level Security + triggers + constraints in the database.
+- Security headers/CSP for static hosting are in `public/_headers` (Netlify/Cloudflare format). On Vercel replicate them in `vercel.json`.
+  The CSP allows `*.supabase.co`; tighten to your project host before production.
+- Entitlement/plan features (BRD) must never gate core public legal content (BRD RULE-09, BR-015).
+
+The initial release must list all eight metros, but only Johannesburg is live for legal answers. Never fall back to Johannesburg law for another metro. Do not publish AI-generated legal answers until source documents pass the verification workflow.

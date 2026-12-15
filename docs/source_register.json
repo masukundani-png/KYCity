@@ -1,0 +1,115 @@
+{
+  "municipality": "City of Johannesburg Metropolitan Municipality",
+  "reviewed_on": "2026-12-14",
+  "languages": [
+    "en",
+    "zu",
+    "st",
+    "tn",
+    "af"
+  ],
+  "sources": [
+    {
+      "id": "SRC-001",
+      "title": "City of Johannesburg By-laws",
+      "url": "https://joburg.org.za/documents_/By-Laws/Pages/By-Laws.aspx",
+      "authority": "municipal_primary",
+      "status": "discovery_index"
+    },
+    {
+      "id": "SRC-002",
+      "title": "City of Johannesburg eServices By-laws and Policies",
+      "url": "https://eservices.joburg.org.za/Pages/ByLawsandPolicies.aspx",
+      "authority": "municipal_primary",
+      "status": "discovery_index"
+    },
+    {
+      "id": "SRC-004",
+      "title": "City of Johannesburg Language Policy",
+      "url": "https://joburg.org.za/Documents/2021%20Notices/May/City%20of%20Johannesburg%20Language%20Policy.pdf",
+      "authority": "municipal_primary",
+      "status": "policy_currentness_to_check"
+    },
+    {
+      "id": "SRC-006",
+      "title": "City of Johannesburg Annual Integrated Report 2025",
+      "url": "https://joburg.org.za/work_/Documents/Annual-Integrated-Report-2025/City-of-Johannesburg-Annual-Intergrated-Report-2025.pdf",
+      "authority": "municipal_primary",
+      "status": "context_not_legal_text"
+    },
+    {
+      "id": "SRC-007",
+      "title": "Constitution of South Africa — Justice Department",
+      "url": "https://www.justice.gov.za/legislation/constitution/chp01.html",
+      "authority": "national_primary",
+      "status": "check_latest_consolidation"
+    },
+    {
+      "id": "SRC-008",
+      "title": "Statistics South Africa — City of Johannesburg",
+      "url": "https://www.statssa.gov.za/?id=city-of-johannesburg-municipality&page_id=993",
+      "authority": "national_primary",
+      "status": "statistics_context"
+    }
+  ],
+  "note": "Do not treat discovery indexes as proof of commencement, consolidation or current legal force. Obtain and verify Gazette texts.",
+  "national_directory": [
+    {
+      "name": "City of Johannesburg Metropolitan Municipality",
+      "slug": "city-of-johannesburg",
+      "province": "Gauteng",
+      "status": "live_pilot",
+      "portal": "https://www.joburg.org.za/"
+    },
+    {
+      "name": "City of Tshwane Metropolitan Municipality",
+      "slug": "city-of-tshwane",
+      "province": "Gauteng",
+      "status": "coming_soon",
+      "portal": "https://www.tshwane.gov.za/"
+    },
+    {
+      "name": "City of Ekurhuleni Metropolitan Municipality",
+      "slug": "city-of-ekurhuleni",
+      "province": "Gauteng",
+      "status": "coming_soon",
+      "portal": "https://www.ekurhuleni.gov.za/"
+    },
+    {
+      "name": "City of Cape Town Metropolitan Municipality",
+      "slug": "city-of-cape-town",
+      "province": "Western Cape",
+      "status": "coming_soon",
+      "portal": "https://www.capetown.gov.za/"
+    },
+    {
+      "name": "eThekwini Metropolitan Municipality",
+      "slug": "ethekwini",
+      "province": "KwaZulu-Natal",
+      "status": "coming_soon",
+      "portal": "https://www.durban.gov.za/"
+    },
+    {
+      "name": "Nelson Mandela Bay Metropolitan Municipality",
+      "slug": "nelson-mandela-bay",
+      "province": "Eastern Cape",
+      "status": "coming_soon",
+      "portal": "https://www.nelsonmandelabay.gov.za/"
+    },
+    {
+      "name": "Mangaung Metropolitan Municipality",
+      "slug": "mangaung",
+      "province": "Free State",
+      "status": "coming_soon",
+      "portal": "https://www.mangaung.co.za/"
+    },
+    {
+      "name": "Buffalo City Metropolitan Municipality",
+      "slug": "buffalo-city",
+      "province": "Eastern Cape",
+      "status": "coming_soon",
+      "portal": "https://www.buffalocity.gov.za/"
+    }
+  ],
+  "rollout_policy": "All eight metros appear in the directory. Only Johannesburg is live for legal answers at initial launch. Never fall back to another metro's law."
+}

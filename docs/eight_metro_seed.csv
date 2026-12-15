@@ -1,0 +1,9 @@
+name,slug,province,official_website_url,initial_rollout_status,is_enabled
+City of Johannesburg Metropolitan Municipality,city-of-johannesburg,Gauteng,https://www.joburg.org.za/,live,true
+City of Tshwane Metropolitan Municipality,city-of-tshwane,Gauteng,https://www.tshwane.gov.za/,coming_soon,false
+City of Ekurhuleni Metropolitan Municipality,city-of-ekurhuleni,Gauteng,https://www.ekurhuleni.gov.za/,coming_soon,false
+City of Cape Town Metropolitan Municipality,city-of-cape-town,Western Cape,https://www.capetown.gov.za/,coming_soon,false
+eThekwini Metropolitan Municipality,ethekwini,KwaZulu-Natal,https://www.durban.gov.za/,coming_soon,false
+Nelson Mandela Bay Metropolitan Municipality,nelson-mandela-bay,Eastern Cape,https://www.nelsonmandelabay.gov.za/,coming_soon,false
+Mangaung Metropolitan Municipality,mangaung,Free State,https://www.mangaung.co.za/,coming_soon,false
+Buffalo City Metropolitan Municipality,buffalo-city,Eastern Cape,https://www.buffalocity.gov.za/,coming_soon,false

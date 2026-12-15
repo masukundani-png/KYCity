@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+# ingestion artefacts (source PDFs are evidence, stored in private Supabase Storage, never in git)
+ingestion/work/
+*.pdf
