@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router';
+import { BrowserRouter, MemoryRouter } from 'react-router';
 import { AppRoutes } from './App';
 import { AppProviders } from './AppProviders';
 import { ConfigErrorScreen } from './ConfigErrorScreen';
@@ -45,14 +45,18 @@ try {
   }
 }
 
+// VITE_ROUTER=memory is for sandboxed previews (e.g. a published demo) where the address bar cannot carry
+// paths. Normal builds use real URLs.
+const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter;
+
 createRoot(container).render(
   <StrictMode>
     {repositories ? (
-      <BrowserRouter>
+      <Router>
         <AppProviders repositories={repositories}>
           <AppRoutes />
         </AppProviders>
-      </BrowserRouter>
+      </Router>
     ) : (
       <ConfigErrorScreen error={startupError} />
     )}

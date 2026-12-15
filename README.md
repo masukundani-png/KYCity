@@ -73,6 +73,10 @@ docs/           product, architecture, schema, source register, MIGRATION_REVIEW
 - CI: `.github/workflows/ci.yml`. Deployment steps and the pre-launch checklist: `docs/DEPLOYMENT.md`.
 - Status of milestones D to G, with what is verified and what is not: `docs/MILESTONE_DEF_REPORT.md`.
 
+## Preview build (sample data)
+`VITE_DATA_SOURCE=fixtures VITE_ROUTER=memory npx vite build --mode development --base ./` produces a self-contained demo using the
+labelled sample documents and an in-memory router (for sandboxed hosts). Production builds still reject fixture mode.
+
 ## Library and search (Milestone C)
 
 - `/bylaws` and `/categories/:slug` search one municipality's published, reviewed text. State is in the address:
